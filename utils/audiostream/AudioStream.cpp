@@ -1,4 +1,6 @@
 // SPDX-License-Identifier: BSD-3-Clause
+// Copyright 2020-2024 NXP
+
 #include "AudioStream.h"
 #include "AudioStreamException.h"
 #include <sys/stat.h>
