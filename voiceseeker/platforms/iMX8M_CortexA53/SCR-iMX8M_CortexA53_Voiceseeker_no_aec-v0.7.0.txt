@@ -2,7 +2,7 @@ NXP Software Content Register
 
 Release - VoiceSeeker_v0.7.0
 
-Outgoing License: LA_OPT_NXP_Software_License v56 April 2024 - Additional distribution license granted - Section 2.3 applies
+Outgoing License: LA_OPT_NXP_Software_License v57 July 2024 - Additional distribution license granted - Section 2.3 applies
 License File:     LICENSE.txt
 
 Release tag: v0.7.0
@@ -11,7 +11,7 @@ Release tag: v0.7.0
 
 Package:                    libvoiceseeker.a
 Version:                    0.7.0
-Outgoing License:           LA_OPT_NXP_Software_License v56 April 2024 - Additional distribution license granted - Section 2.3 applies
+Outgoing License:           LA_OPT_NXP_Software_License v57 July 2024 - Additional distribution license granted - Section 2.3 applies
 License File:               ./LICENSE.txt
 Package Category:           library
 Type of Content:            binary and headers
