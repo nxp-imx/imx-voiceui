@@ -163,6 +163,9 @@ int VIT_Print_Error(VIT_ReturnStatus_en  status, const char * f)
     case VIT_DUMMY_ERROR:
       ERROR("%s: %s\n",f, "VIT_DUMMY_ERROR");
       break;
+    case VIT_LICENSE_EXPIRED:
+      ERROR("%s: %s\n",f, "VIT_LICENSE_EXPIRED");
+      break;
   }
   return -1;
 }

@@ -15,6 +15,7 @@
 #include "VIT_helper.h"
 #include "VIT_action_executor.h"
 
+#if !defined(VIT_MODEL_FILE_BIN)
 #include "VIT_Model_en.h"
 #if !defined(SPEECH_TO_INTENT)
 #include "VIT_Model_cn.h"
@@ -25,7 +26,23 @@
 #include "VIT_Model_ko.h"
 #include "VIT_Model_fr.h"
 #include "VIT_Model_it.h"
-#endif
+#include "VIT_Model_pt.h"
+#endif // SPEECH_TO_INTENT
+#else
+// VIT_Model will read from binary file 
+PL_UINT8* VIT_Model_en = PL_NULL;
+#if !defined(SPEECH_TO_INTENT)
+PL_UINT8* VIT_Model_cn = PL_NULL;
+PL_UINT8* VIT_Model_de = PL_NULL;
+PL_UINT8* VIT_Model_es = PL_NULL;
+PL_UINT8* VIT_Model_ja = PL_NULL;
+PL_UINT8* VIT_Model_tr = PL_NULL;
+PL_UINT8* VIT_Model_ko = PL_NULL;
+PL_UINT8* VIT_Model_pt = PL_NULL;
+PL_UINT8* VIT_Model_fr = PL_NULL;
+PL_UINT8* VIT_Model_it = PL_NULL;
+#endif // SPEECH_TO_INTENT
+#endif // VIT_MODEL_FILE_BIN
 
 #include <stdio.h>
 #include <stdlib.h>
@@ -51,6 +68,7 @@ __attribute__((unused)) static char const ident_vit_tests[] = "$Id: vit_tests "V
 
 #define RECOVER_RETRY_COUNT 5
 #define DEFAULT_OUT_NAME "out.pcm"
+#define VIT_MODEL_FILE_BIN_PATH   "../"
 
 int g_verbose = 0;
 int g_time = 60; // one minute
@@ -247,6 +265,10 @@ int main(int argc, char *argv[])
   VIT_VoiceCommand_st     voiceCommand;
   VIT_WakeWord_st         wakeWord;
   VIT_Intent_st           Intent;
+  
+  // used for model in binary format
+  PL_UINT8* VIT_Model_Bin_Ori = NULL;
+  char VIT_Model_Binary_File_Name[1024]= "";
 
   VIT_InstanceParams_st   instparams = {
     .SampleRate_Hz   = VIT_SAMPLE_RATE,
@@ -255,64 +277,123 @@ int main(int argc, char *argv[])
     .APIVersion      = VIT_API_VERSION,
     .DeviceId        = device_id
   };
-  const PL_UINT8            *VIT_Model = VIT_Model_en;
-  size_t model_size = sizeof(VIT_Model_en);
-  VIT_DetectionStatus_en    VIT_DetectionResults = VIT_NO_DETECTION;
+  const PL_UINT8          *VIT_Model = NULL;
+  size_t                  VIT_Model_Size = 0;
+  VIT_DetectionStatus_en  VIT_DetectionResults = VIT_NO_DETECTION;
 
   if (language != NULL) {
     if (strcasecmp(language, "ENGLISH") == 0)
     {
+
       VIT_Model = VIT_Model_en;
-      model_size = sizeof(VIT_Model_en);
+      VIT_Model_Size = sizeof(VIT_Model_en);
+      strcpy(VIT_Model_Binary_File_Name, VIT_MODEL_FILE_BIN_PATH"VIT_Model_en.bin");
     }
-#if !defined(SPEECH_TO_INTENT)
     else if (strcasecmp(language, "MANDARIN") == 0)
     {
       VIT_Model = VIT_Model_cn;
-      model_size = sizeof(VIT_Model_cn);
+      VIT_Model_Size = sizeof(VIT_Model_cn);
+      strcpy(VIT_Model_Binary_File_Name, VIT_MODEL_FILE_BIN_PATH"VIT_Model_cn.bin");
     }
+#ifndef ACOUSTIC_MODEL_TF
     else if (strcasecmp(language, "TURKISH") == 0)
     {
       VIT_Model = VIT_Model_tr;
-      model_size = sizeof(VIT_Model_tr);
+      VIT_Model_Size = sizeof(VIT_Model_tr);
+      strcpy(VIT_Model_Binary_File_Name, VIT_MODEL_FILE_BIN_PATH"VIT_Model_tr.bin");
     }
     else if (strcasecmp(language, "GERMAN") == 0)
     {
       VIT_Model = VIT_Model_de;
-      model_size = sizeof(VIT_Model_de);
+      VIT_Model_Size = sizeof(VIT_Model_de);
+      strcpy(VIT_Model_Binary_File_Name, VIT_MODEL_FILE_BIN_PATH"VIT_Model_de.bin");
     }
     else if (strcasecmp(language, "SPANISH") == 0)
     {
       VIT_Model = VIT_Model_es;
-      model_size = sizeof(VIT_Model_es);
+      VIT_Model_Size = sizeof(VIT_Model_es);
+      strcpy(VIT_Model_Binary_File_Name, VIT_MODEL_FILE_BIN_PATH"VIT_Model_es.bin");
     }
     else if (strcasecmp(language, "JAPANESE") == 0)
     {
       VIT_Model = VIT_Model_ja;
-      model_size = sizeof(VIT_Model_ja);
+      VIT_Model_Size = sizeof(VIT_Model_ja);
+      strcpy(VIT_Model_Binary_File_Name, VIT_MODEL_FILE_BIN_PATH"VIT_Model_ja.bin");
     }
     else if (strcasecmp(language, "KOREAN") == 0)
     {
       VIT_Model = VIT_Model_ko;
-      model_size = sizeof(VIT_Model_ko);
+      VIT_Model_Size = sizeof(VIT_Model_ko);
+      strcpy(VIT_Model_Binary_File_Name, VIT_MODEL_FILE_BIN_PATH"VIT_Model_ko.bin");
     }
     else if (strcasecmp(language, "FRENCH") == 0)
     {
       VIT_Model = VIT_Model_fr;
-      model_size = sizeof(VIT_Model_fr);
+      VIT_Model_Size = sizeof(VIT_Model_fr);
+      strcpy(VIT_Model_Binary_File_Name, VIT_MODEL_FILE_BIN_PATH"VIT_Model_fr.bin");
     }
     else if (strcasecmp(language, "ITALIAN") == 0)
     {
       VIT_Model = VIT_Model_it;
-      model_size = sizeof(VIT_Model_it);
+      VIT_Model_Size = sizeof(VIT_Model_it);
+      strcpy(VIT_Model_Binary_File_Name, VIT_MODEL_FILE_BIN_PATH"VIT_Model_it.bin");
     }
-#endif
+    else if (strcasecmp(language, "PORTUGUESE") == 0)
+    {
+      VIT_Model = VIT_Model_pt;
+      VIT_Model_Size = sizeof(VIT_Model_pt);
+      strcpy(VIT_Model_Binary_File_Name, VIT_MODEL_FILE_BIN_PATH"VIT_Model_pt.bin");
+    }
+#endif // ACOUSTIC_MODEL_TF
     else {
       ERROR("Language '%s' not supported\n", language);
       return -1;
     }
   }
-  pid_t tid = syscall(SYS_gettid);
+  
+#if defined(VIT_MODEL_FILE_BIN)
+    FILE *VIT_Model_File_Bin;
+    PL_UINT8* VIT_Model_Bin = NULL;
+
+    //allocate Internal buffer to store Model binary
+    //take care of the Byte alignment
+#define MEM_ALIGNMENT        VIT_MODEL_ALIGN_BYTES
+#define ALLOC_OFFSET         ((PL_UINTPTR) (MEM_ALIGNMENT-1))
+#define ALLOC_MASK           ((PL_UINTPTR)~ALLOC_OFFSET)
+#define ALLOC_ALIGN(ptr)     (((PL_UINTPTR)ptr + ALLOC_OFFSET)&ALLOC_MASK)
+
+    VIT_Model_File_Bin = fopen(VIT_Model_Binary_File_Name, "rb");
+    printf("Testing with Model in Binary format : \n");
+
+    if (VIT_Model_File_Bin != 0)
+    {
+        // Look for file size
+        VIT_Model_Size = fseek(VIT_Model_File_Bin, 0L, SEEK_END);
+        VIT_Model_Size = ftell(VIT_Model_File_Bin);
+        rewind(VIT_Model_File_Bin); // go back to the beginning of the file
+
+        // Allocate memory for VIT_Model_Bin
+        VIT_Model_Bin_Ori = malloc(VIT_Model_Size+ ALLOC_OFFSET);
+        VIT_Model_Bin = (PL_UINT8*)ALLOC_ALIGN(VIT_Model_Bin_Ori);  //Byte alignment
+        if (VIT_Model_Bin == NULL)
+        {
+            printf("error in VIT_Model_Bin allocation\n");
+            exit(1);
+        }
+
+        // Read model
+        fread((void*)VIT_Model_Bin, 1, VIT_Model_Size, VIT_Model_File_Bin);
+        fclose(VIT_Model_File_Bin);
+    }
+    else {
+        printf("Failed to access %s\n", VIT_Model_Binary_File_Name);
+        exit(1);
+    }
+    //succeed in copying Model from file to Internal buffer
+    VIT_Model = VIT_Model_Bin;
+#endif // VIT_MODEL_FILE_BIN
+
+  pid_t tid = syscall(SYS_gettid);  
   LOG("Main tid %d\n", tid);
 
 
@@ -324,7 +405,7 @@ int main(int argc, char *argv[])
   status = VIT_SetModel(VIT_Model, VIT_MODEL_IN_SLOW_MEM);
   CHECK(status, "VIT_SetModel");
 
-  INFO("Model size %zu Bytes\n", model_size);
+  INFO("Model size %zu Bytes\n", VIT_Model_Size);
 
   /*
    * VIT Get Model Info
@@ -344,7 +425,7 @@ int main(int argc, char *argv[])
 #if defined(VOICE_COMMAND)
   INFO("  Number of Commands  supported : %d \n", Model_Info.NbOfVoiceCmds);
 #elif defined(SPEECH_TO_INTENT)
-  INFO(" Number of couple intent tag supported : %d \n", Model_Info.NbOfIntentTag);
+  INFO(" Number of couple intent - slot tag supported : %d \n", Model_Info.NbOfIntentSlotTag);
   INFO(" Number of words supported : %d \n", Model_Info.NbOfWords);
 #endif
   if (!Model_Info.WW_VoiceCmds_Strings)
@@ -368,18 +449,18 @@ int main(int argc, char *argv[])
     }
 #if defined(SPEECH_TO_INTENT)
     LOG("\nIntent supported : \n");
-    const char *ptr_intent, *ptr_tag, *ptr_words;
-    LOG("\n 2-uplet Intent Tag supported : \n");
-    LOG(" [Intent] {Tag} \n");
-    ptr_intent = Model_Info.pIntentTag_List;
-    ptr_tag = ptr_intent + strlen(ptr_intent) + 1;
+    const char *ptr_intent, *ptr_slot, *ptr_words;
+    LOG("\n 2-uplet Intent - Slot Tag supported : \n");
+    LOG(" [Intent] {Slot Tag} \n");
+    ptr_intent = Model_Info.pIntentSlotTag_List;
+    ptr_slot = ptr_intent + strlen(ptr_intent) + 1;
     if (ptr_intent != PL_NULL)
     {
-        for (PL_UINT16 i = 0; i < (Model_Info.NbOfIntentTag/2); i++)
+        for (PL_UINT16 i = 0; i < (Model_Info.NbOfIntentSlotTag); i++)
         {
-            LOG(" [%s] {%s} \n", ptr_intent, ptr_tag);
-            ptr_intent = ptr_intent + (strlen(ptr_intent) + 1 + strlen(ptr_tag) + 1);  // to consider NULL char
-            ptr_tag = ptr_tag + (strlen(ptr_intent) + 1 + strlen(ptr_tag) + 1);
+            LOG(" [%s] {%s} \n", ptr_intent, ptr_slot);
+            ptr_intent = ptr_intent + (strlen(ptr_intent) + 1 + strlen(ptr_slot) + 1);  // to consider NULL char
+            ptr_slot = ptr_slot + (strlen(ptr_intent) + 1 + strlen(ptr_slot) + 1);
         }
     }
 #else  // Voice Commands case
@@ -547,16 +628,15 @@ int main(int argc, char *argv[])
         }
         else
         {
-            LOG("Intent.IntentTag_count %d\n", Intent.IntentTag_count);
-            if ( Intent.IntentTag_count !=0 )
+            if ( Intent.Slot_Tag_count !=0 )
             {
-                for (PL_INT16 i=0; i< Intent.IntentTag_count; i++)
+                for (PL_INT16 i=(Intent.Slot_Tag_count-1); i>=0; i--)
                 {
-                    LOG("Intent:                        %s\n", Intent.pIntentName[i]);
-                    LOG("Tag:                           %s\n", Intent.pTagName[i]);
-                    for (PL_INT16 j=0; j<Intent.TagValue_count[i]; j++)
+                    LOG("Intent:                        %s\n", Intent.pIntent[i]);
+                    LOG("Slot Tag:                           %s\n", Intent.pSlot_Tag[i]);
+                    for (PL_INT16 j=(Intent.Slot_Tag_Value_count[i]-1); j>=0; j--)
                     {
-                        LOG("Tag value:                     %s\n", Intent.pTagValueName[(i*MAX_NUMBER_WORDS_PER_TAG)+j]);
+                        LOG("Slot Tag value:                     %s\n", Intent.pSlot_Tag_Value[(i*MAX_NUMBER_WORDS_PER_SLOT_TAG_VALUE)+j]);
                     }
                 }
                 LOG("\n");
@@ -608,8 +688,9 @@ int main(int argc, char *argv[])
     fd = -1;
   }
 
+  free(VIT_Model_Bin_Ori);
+  INFO("VIT_Model_Bin_Ori freed\n");
   free(buffer);
-
   INFO("buffer freed\n");
   snd_pcm_close(g_capture_handle);
   INFO("audio interface closed\n");
