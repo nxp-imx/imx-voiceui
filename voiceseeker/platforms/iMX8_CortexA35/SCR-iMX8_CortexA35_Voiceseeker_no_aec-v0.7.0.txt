@@ -7,23 +7,40 @@ License File:     LICENSE.txt
 
 Release tag: v0.7.0
 
---------------------------------------------
 
-Package:                    libvoiceseeker.a
+#### Voiceseeker no AEC package #######
+Outgoing License : LA_OPT_NXP_Software_License v57 July 2024 - Additional distribution license granted - Section 2.3 applies
+License file : LICENSE.txt
+Author: NXP
+Format: Voiceseeker no AEC package
+
+
+#### Package content #######
+
+Name:                       public source files
+Version:                    0.7.0
+Outgoing License:           BSD-3
+License File:               ./COPYING-BSD-3.txt
+Package Category:           header files, application files
+Type of Content:            binary and headers
+Description and comments:   public source files
+Release Location:           ./include; ./rdsp_utilities_public
+Origin:                     NXP
+
+--------------------------------------------
+Name:                       libvoiceseeker_no_aec.a
 Version:                    0.7.0
 Outgoing License:           LA_OPT_NXP_Software_License v57 July 2024 - Additional distribution license granted - Section 2.3 applies
 License File:               ./LICENSE.txt
 Package Category:           library
 Type of Content:            binary and headers
 Description and comments:   Multi-microphone audio-front-end with acoustic echo cancellation.
-Release Location:           ./include
-                            ./lib/libvoiceseeker_no_aec.a
+Release Location:           ./lib/libvoiceseeker_no_aec.a
 Origin:                     NXP (proprietary)
                             NE10 - https://github.com/projectNe10/Ne10 (BSD-3-Clause)
 
 --------------------------------------------
-
-Package:                    Ne10
+Name:                       Ne10
 Version:                    1.2.1
 Outgoing License:           BSD 3-Clause
 License File:               ./licenses/BSD-Ne10.txt
