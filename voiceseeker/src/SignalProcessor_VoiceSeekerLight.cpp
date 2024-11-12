@@ -429,7 +429,9 @@ namespace SignalProcessor {
 			machine_info == MACHINE_IMX93QSB  	||
 			machine_info == MACHINE_IMX93EVK11	||
 			machine_info == MACHINE_IMX95EVK19	||
-			machine_info == MACHINE_IMX95EVK15)
+			machine_info == MACHINE_IMX95EVK15	||
+			machine_info == MACHINE_IMX91EVK11	||
+			machine_info == MACHINE_IMX91QSB)
 		{
 			std::cout << "Info: Detected i.MX device " << machine_info << "; setting microphone coordinates..."<< std::endl;
 

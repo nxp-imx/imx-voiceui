@@ -53,13 +53,15 @@
 #define SPEAKER_CHANNELS 2
 
 //Update this array if you need to add support for a new EVK. Or have different mic coordinates
-AFEConfig::mic_xyz array_4mic_coordinates[6][4] ={
+AFEConfig::mic_xyz array_4mic_coordinates[][4] ={
 {{ 0.0,   0.0 , 0.0},{   0.0,   0.0 , 0.0},{  0.0,   0.0,  0.0},{  0.0, 0.0 ,  0.0}},  //Unknown
 {{35.0,  15.15, 0.0},{  17.5, -15.15, 0.0},{-17.5, -15.15, 0.0},{-35.0, 15.15, 0.0}},  // i.MX 8MP EVK
 {{59.5, -48.0 , 0.0},{ -59.5, -52.5 , 0.0},{ 59.5,  48.0,  0.0},{-59.5, 52.5 , 0.0}},  // i.MX 93 11 x 11 EVK
 {{36.0, -36.0 , 0.0},{ -36.0, -36.0 , 0.0},{ 36.0,  36.0,  0.0},{-36.0, 36.0 , 0.0}},  // i.MX 93 (QSB) EVK
 {{32.5, -32.5 , 0.0},{ -32.5,  32.5 , 0.0},{  0.0,   0.0,  0.0},{  0.0, 0.0 ,  0.0}},  // i.MX 95 19 x 19 EVK
 {{35.0,  15.15, 0.0},{  17.5, -15.15, 0.0},{-17.5, -15.15, 0.0},{-35.0, 15.15, 0.0}},  // i.MX 95 15 x 15 EVK
+{{59.5, -48.0 , 0.0},{ -59.5, -52.5 , 0.0},{ 59.5,  48.0,  0.0},{-59.5, 52.5 , 0.0}},  // i.MX 91 11 x 11 EVK
+{{36.0, -36.0 , 0.0},{ -36.0, -36.0 , 0.0},{ 36.0,  36.0,  0.0},{-36.0, 36.0 , 0.0}},  // i.MX 91 (QSB) EVK
 };
 
 #define VOICESEEKER_OUT_NHOP 200
@@ -82,7 +84,9 @@ namespace SignalProcessor {
 		MACHINE_IMX93EVK11,
 		MACHINE_IMX93QSB,
 		MACHINE_IMX95EVK19,
-		MACHINE_IMX95EVK15
+		MACHINE_IMX95EVK15,
+		MACHINE_IMX91EVK11,
+		MACHINE_IMX91QSB,
 	} MachineInfo;
 
 	class SignalProcessor_VoiceSeekerLight : public SignalProcessor::SignalProcessorImplementation {
