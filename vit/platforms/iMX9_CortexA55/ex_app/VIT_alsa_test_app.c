@@ -17,6 +17,7 @@
 
 #if !defined(VIT_MODEL_FILE_BIN)
 #include "VIT_Model_en.h"
+#include "VIT_Model_cn.h"
 #if !defined(SPEECH_TO_INTENT)
 #include "VIT_Model_cn.h"
 #include "VIT_Model_tr.h"
@@ -31,8 +32,8 @@
 #else
 // VIT_Model will read from binary file 
 PL_UINT8* VIT_Model_en = PL_NULL;
-#if !defined(SPEECH_TO_INTENT)
 PL_UINT8* VIT_Model_cn = PL_NULL;
+#if !defined(SPEECH_TO_INTENT)
 PL_UINT8* VIT_Model_de = PL_NULL;
 PL_UINT8* VIT_Model_es = PL_NULL;
 PL_UINT8* VIT_Model_ja = PL_NULL;
@@ -295,7 +296,7 @@ int main(int argc, char *argv[])
       VIT_Model_Size = sizeof(VIT_Model_cn);
       strcpy(VIT_Model_Binary_File_Name, VIT_MODEL_FILE_BIN_PATH"VIT_Model_cn.bin");
     }
-#ifndef ACOUSTIC_MODEL_TF
+#ifndef SPEECH_TO_INTENT
     else if (strcasecmp(language, "TURKISH") == 0)
     {
       VIT_Model = VIT_Model_tr;
