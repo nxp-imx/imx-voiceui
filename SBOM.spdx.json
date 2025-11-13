@@ -2,13 +2,13 @@
   "SPDXID": "SPDXRef-DOCUMENT",
   "spdxVersion": "SPDX-2.3",
   "creationInfo": {
-    "created": "2025-08-24T08:12:42Z",
+    "created": "2025-11-12T07:00:55Z",
     "creators": [
       "Organization: NXP"
     ],
     "licenseListVersion": "3.20"
   },
-  "name": "imx-voiceUI-LF_6.12.34_2.1.0",
+  "name": "imx-voiceUI-LF_6.12.49_2.2.0",
   "dataLicense": "CC0-1.0",
   "hasExtractedLicensingInfos": [
     {
@@ -17,15 +17,15 @@
       "name": "LA_OPT_NXP_Software_License v57 July 2024 clause 2.3"
     }
   ],
-  "documentNamespace": "https://nxp.com/spdx/60e5a87b-3561-4d6e-952e-77e9b872259f",
+  "documentNamespace": "https://nxp.com/spdx/5dd70e7d-4091-4d15-8e04-2ac8e7133120",
   "packages": [
     {
-      "SPDXID": "SPDXRef-package-60e5a87b-3561-4d6e-952e-77e9b872259f",
+      "SPDXID": "SPDXRef-package-5dd70e7d-4091-4d15-8e04-2ac8e7133120",
       "name": "imx-voiceUI",
-      "versionInfo": "LF_6.12.34_2.1.0",
+      "versionInfo": "LF_6.12.49_2.2.0",
       "licenseConcluded": "(LicenseRef-4647b4d9-f483-41c7-b30d-8ff5593d0844)",
       "licenseDeclared": "(LicenseRef-4647b4d9-f483-41c7-b30d-8ff5593d0844)",
-      "downloadLocation": "https://github.com/nxp-imx/imx-voiceUI -b lf-6.12.34-2.1.0",
+      "downloadLocation": "https://github.com/nxp-imx/imx-voiceUI -b lf-6.12.49-2.2.0",
       "originator": "Organization: NXP",
       "supplier": "NOASSERTION",
       "externalRefs": [],
@@ -60,16 +60,16 @@
     {
       "spdxElementId": "SPDXRef-DOCUMENT",
       "relationshipType": "DESCRIBES",
-      "relatedSpdxElement": "SPDXRef-package-60e5a87b-3561-4d6e-952e-77e9b872259f"
+      "relatedSpdxElement": "SPDXRef-package-5dd70e7d-4091-4d15-8e04-2ac8e7133120"
     },
     {
-      "spdxElementId": "SPDXRef-package-60e5a87b-3561-4d6e-952e-77e9b872259f",
-      "relationshipType": "STATIC_LINK",
+      "spdxElementId": "SPDXRef-package-5dd70e7d-4091-4d15-8e04-2ac8e7133120",
+      "relationshipType": "DYNAMIC_LINK",
       "relatedSpdxElement": "SPDXRef-package-c7a430bd-d28e-4f4b-9baf-48fe9c573b69"
     },
     {
-      "spdxElementId": "SPDXRef-package-60e5a87b-3561-4d6e-952e-77e9b872259f",
-      "relationshipType": "DYNAMIC_LINK",
+      "spdxElementId": "SPDXRef-package-5dd70e7d-4091-4d15-8e04-2ac8e7133120",
+      "relationshipType": "STATIC_LINK",
       "relatedSpdxElement": "SPDXRef-package-c7a430bd-d28e-4f4b-9baf-48fe9c573b69"
     }
   ]
